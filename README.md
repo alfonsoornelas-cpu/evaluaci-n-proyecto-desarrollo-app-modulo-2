@@ -1,8 +1,9 @@
-﻿Aplicación móvil desarrollada con NativeScript y Angular como proyecto de desarrollo de aplicaciones móviles del modulo 2.
+## Elementos de UI NativeScript
 
-## Descripción
-
-En esta app se incorpora un módulo de Control integrado al menú lateral de navegación.
+## contiene:
+-Crear formularios interactivos.
+-Mejorar la experiencia del usuario mediante el uso de animaciones.
+-Utilizar imágenes y pantallas de bienvenida.
 
 ## principales funciones:
 
@@ -16,3 +17,5 @@ En esta app se incorpora un módulo de Control integrado al menú lateral de nav
 -Un ícono o botón con detección de gestos
 -Una animación en algún ícono o botón
 -Un splash screen que haya sido personalizado para Android.
+
+## PD. trate de hacer lo mejor que pude en tan poco tiempo del curso tomando en cuenta que tuve problemas como días para poder entrar por lo que pido ayuda con la calificación ya que el trabajo y la escuela me costo mucho por favor 
