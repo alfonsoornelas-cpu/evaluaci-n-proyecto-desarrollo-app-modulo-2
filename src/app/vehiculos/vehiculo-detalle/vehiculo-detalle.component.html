@@ -1,0 +1,23 @@
+<StackLayout padding="20">
+
+  <Button
+    text=" Volver a vehiculos"
+    (tap)="volverVehiculos()"
+    class="btn btn-primary">
+  </Button>
+
+  <Label
+    text="Detalle del vehiculo"
+    class="h2">
+  </Label>
+
+  <Label
+    [text]="'Placa: ' + placa"
+    class="h3">
+  </Label>
+
+  <Label
+    text="Informacion detallada del vehiculo.">
+  </Label>
+
+</StackLayout>

@@ -1,0 +1,134 @@
+<StackLayout padding="20">
+
+  <Button
+    text="← Volver al inicio"
+    (tap)="volverInicio()"
+    class="btn btn-primary">
+  </Button>
+
+  <Label
+    [text]="titulo"
+    class="h2">
+  </Label>
+
+  <Label
+    [text]="mensajeServicio"
+    class="body">
+  </Label>
+
+  <Label
+    [text]="mensajePlataforma"
+    class="body">
+  </Label>
+
+  <TextField
+    hint="Buscar por placa, tipo o estado..."
+    [(ngModel)]="textoBusqueda"
+    #busqueda="ngModel"
+    busquedaValidator>
+  </TextField>
+
+  <Label
+    *ngIf="busqueda.invalid"
+    text="La busqueda debe tener al menos 3 caracteres."
+    class="text-danger">
+  </Label>
+
+  <Label
+    text="Listado de vehículos"
+    class="h3">
+  </Label>
+
+  <Label
+    *ngIf="leyendoAhora"
+    [text]="'Leyendo ahora: ' + leyendoAhora.placa"
+    class="h3">
+  </Label>
+
+  <Label
+    [text]="'Favoritos: ' + vehiculosFavoritos.length"
+    class="body">
+  </Label>
+
+  <PullToRefresh
+    height="500"
+    (refresh)="onPullRefresh($event)">
+
+    <ListView
+      height="500"
+      [items]="vehiculosFiltrados">
+
+      <ng-template let-vehiculo="item">
+
+        <FlexboxLayout
+          flexDirection="row"
+          justifyContent="space-between"
+          class="p-10">
+
+          <StackLayout
+            flexGrow="1"
+            (tap)="verDetalle(vehiculo)"
+            (longPress)="marcarFavorito(vehiculo)">
+
+            <Label
+              [text]="'Placa: ' + vehiculo.placa"
+              class="h3">
+            </Label>
+
+            <Label
+              [text]="'Tipo: ' + vehiculo.tipo">
+            </Label>
+
+            <Label
+              [text]="'Estado: ' + vehiculo.estado">
+            </Label>
+
+            <Label
+              [text]="vehiculo.favorito ? '★ Favorito' : '☆ No favorito'">
+            </Label>
+
+          </StackLayout>
+
+          <StackLayout>
+            <Button
+              text="Cambiar estado"
+              (tap)="animarBoton($event); cambiarEstado(vehiculo)">
+            </Button>
+
+            <Button
+              text="Leer ahora"
+              (tap)="leerAhora(vehiculo)">
+            </Button>
+          </StackLayout>
+
+        </FlexboxLayout>
+
+      </ng-template>
+
+    </ListView>
+
+  </PullToRefresh>
+
+  <Label
+    text="Favoritos"
+    class="h3">
+  </Label>
+
+  <ListView
+    height="180"
+    [items]="vehiculosFavoritos">
+
+    <ng-template let-vehiculo="item">
+      <StackLayout padding="8">
+        <Label
+          [text]="vehiculo.placa + ' - ' + vehiculo.tipo">
+        </Label>
+        <Label
+          [text]="vehiculo.estado">
+        </Label>
+      </StackLayout>
+    </ng-template>
+
+  </ListView>
+
+</StackLayout>

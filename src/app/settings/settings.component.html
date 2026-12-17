@@ -1,0 +1,50 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Settings" colSpan="2"></Label>
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout padding="20">
+
+    <Label text="Configuración de usuario" class="h2"></Label>
+
+    <Label text="Usuario almacenado (LocalStorage / ApplicationSettings)" class="body"></Label>
+
+    <TextField
+      hint="Ingrese usuario"
+      [(ngModel)]="usuario">
+    </TextField>
+
+    <Button
+      text="Guardar usuario"
+      (tap)="guardarUsuario()"
+      class="btn btn-primary">
+    </Button>
+
+    <Button
+      text="Guardar en sesión"
+      (tap)="guardarSesion()"
+      class="btn btn-secondary">
+    </Button>
+
+    <Button
+      text="Limpiar usuario"
+      (tap)="limpiarUsuario()"
+      class="btn btn-outline">
+    </Button>
+
+    <Label
+      [text]="'Usuario persistente: ' + usuario"
+      class="body">
+    </Label>
+
+    <Label
+      [text]="'Usuario de sesión: ' + usuarioSesion"
+      class="body">
+    </Label>
+
+  </StackLayout>
+</ScrollView>
