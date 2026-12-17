@@ -1,51 +1,18 @@
-﻿# COCESNA - Control de Vehículos
-
-Aplicación móvil desarrollada con NativeScript y Angular como proyecto académico de desarrollo de aplicaciones móviles.
+﻿Aplicación móvil desarrollada con NativeScript y Angular como proyecto de desarrollo de aplicaciones móviles del modulo 2.
 
 ## Descripción
 
-La aplicación incorpora un módulo de Control de Vehículos integrado al menú lateral de navegación. El módulo permite visualizar un listado de vehículos y demuestra el uso de componentes, módulos, routing, servicios mediante Dependency Injection y características específicas de plataforma.
+En esta app se incorpora un módulo de Control integrado al menú lateral de navegación.
 
-## Funcionalidades
+## principales funciones:
 
-- Navegación mediante Side Drawer.
-- Módulo de Control de Vehículos.
-- Listado de vehículos utilizando `ngFor`.
-- Servicio Angular para el módulo de vehículos mediante Dependency Injection.
-- Navegación de retorno al inicio.
-- Segundo componente para detalle de vehículo.
-- Estilos específicos para Android e iOS.
-- Detección de la plataforma Android desde TypeScript.
-
-## Tecnologías
-
-- NativeScript
-- Angular
-- TypeScript
-- Android
-- Sass
-
-## Estructura principal
-
-```text
-src/app/
-├── services/
-│   └── vehiculos.service.ts
-├── vehiculos/
-│   ├── vehiculos.component.ts
-│   ├── vehiculos.component.html
-│   ├── vehiculos.module.ts
-│   ├── vehiculos-routing.module.ts
-│   └── vehiculo-detalle/
-│       ├── vehiculo-detalle.component.ts
-│       └── vehiculo-detalle.component.html
-└── ...
-Ejecución
-
-## Instalar las dependencias:
-npm install
-## Ejecutar en ANDROID:
-ns run android
-## Proyecto académico
-
-desarrollado como parte del curso de Desarrollo de Aplicaciones Móviles para la UK.
+-Una página de búsqueda donde se use un ListView con una plantilla anidada con un FlexboxLayout.
+-navegación, desde un listado a una vista de detalle. Ayuda: debe haber una pantalla de listado en la cual, ante un tap sobre un ítem del listado, redirija a la vista de detalle. Debe usarse RouterExtensions y su método "navigate".
+-Un ListView se utiliza el comportamiento del plugin “pull to refresh” para actualizar el listado y agregar elementos nuevos aleatorios o provenientes de un servicio.
+-Un ícono o botón que muestre al usuario un diálogo de tipo “action” para ingreso de información (por ejemplo, para seleccionar categoría de un elemento) y que esa acción modifique un atributo del objeto subyacente.
+-Un “toast” que notifique algún tipo de información al usuario.
+-La sintáxis “[()]” (“two way binding”, para manejar al menos un formulario de búsqueda o edición.
+-Un validador personalizado, utilizando una directiva de angular
+-Un ícono o botón con detección de gestos
+-Una animación en algún ícono o botón
+-Un splash screen que haya sido personalizado para Android.
